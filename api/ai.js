@@ -1,6 +1,6 @@
 /* ============================================================
    Kalo — AI proxy (Vercel serverless function)
-   Receives { prompt } from the browser, calls Google Gemini
+   Receives { prompt, image? } from the browser, calls Google Gemini
    (AI Studio) with a server-side key, returns { text }.
 
    Resilient: tries several free-tier models and retries on
@@ -26,13 +26,19 @@ export default async function handler(req, res) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) { res.status(500).json({ error: "GEMINI_API_KEY not set in Vercel" }); return; }
 
-  let prompt = "", forced = null;
+  let prompt = "", forced = null, image = null;
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     prompt = body.prompt;
     if (body.model) forced = body.model;
+    // optional photo for meal recognition: { mime: "image/jpeg", data: <base64> }
+    if (body.image && typeof body.image.data === "string" && /^image\/(jpeg|png|webp)$/.test(body.image.mime || "")) {
+      if (body.image.data.length > 3_500_000) { res.status(413).json({ error: "image too large" }); return; }
+      image = { inline_data: { mime_type: body.image.mime, data: body.image.data } };
+    }
   } catch (e) { /* ignore */ }
   if (!prompt || typeof prompt !== "string") { res.status(400).json({ error: "missing prompt" }); return; }
+  const parts = image ? [image, { text: prompt }] : [{ text: prompt }];
 
   const models = forced ? [forced]
                         : [process.env.GEMINI_MODEL || FALLBACK_MODELS[0],
@@ -46,7 +52,7 @@ export default async function handler(req, res) {
         const r = await fetch(url, {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.5 } })
+          body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.5 } })
         });
         const data = await r.json();
         if (r.ok) {

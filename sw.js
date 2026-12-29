@@ -1,10 +1,10 @@
 /* Daily — service worker: precache the shell, network-first with cache fallback */
-const CACHE='daily-v2';
+const CACHE='kalo-v4';
 const ASSETS=[
-  './','./index.html','./manifest.webmanifest','./icons/icon.svg',
+  './','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/favicon.svg','./icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png',
   './css/styles.css',
   './js/config.js','./js/data.js','./js/state.js','./js/calc.js','./js/cloud.js',
-  './js/ai.js','./js/ui.js','./js/auth.js','./js/onboarding.js','./js/screens.js',
+  './js/ai.js','./js/insights.js','./js/ui.js','./js/auth.js','./js/onboarding.js','./js/screens.js','./js/trends.js',
   './js/sheets.js','./js/app.js'
 ];
 

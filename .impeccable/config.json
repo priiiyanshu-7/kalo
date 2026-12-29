@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "css/styles.css"
+        ],
+        "createdAt": "2026-12-29T12:54:07.638Z",
+        "reason": "Claude triage: L105 is the 2px night-coloured gap between meal segments in the Today calorie bar, not a card accent"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "css/styles.css"
+        ],
+        "createdAt": "2026-12-29T12:54:07.656Z",
+        "reason": "Claude triage: L179 is the CSS border-triangle drawing the non-veg food mark (border-radius 0), not an accent border"
+      }
+    ]
+  }
+}

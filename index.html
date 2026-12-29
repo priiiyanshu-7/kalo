@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#0C0D10" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Kalo" />
-<meta name="description" content="Kalo — your personal AI calorie, macro and workout tracker." />
+<meta name="description" content="Kalo — calories, protein and meals, logged in seconds." />
 <title>Kalo — AI fitness tracker</title>
 
 <!-- Share / link-preview (Open Graph + Twitter) -->
@@ -17,35 +17,39 @@
 <meta property="og:title" content="Kalo — AI fitness tracker" />
 <meta property="og:description" content="Track calories, macros, workouts, water & weight — with AI logging. Your day, sorted." />
 <meta property="og:url" content="https://kalo-two.vercel.app/" />
-<meta property="og:image" content="https://kalo-two.vercel.app/icons/icon.svg" />
+<meta property="og:image" content="https://kalo-two.vercel.app/icons/icon-512.png" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Kalo — AI fitness tracker" />
 <meta name="twitter:description" content="Track calories, macros, workouts, water & weight — with AI logging. Your day, sorted." />
-<meta name="twitter:image" content="https://kalo-two.vercel.app/icons/icon.svg" />
+<meta name="twitter:image" content="https://kalo-two.vercel.app/icons/icon-512.png" />
 
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="apple-touch-icon" href="icons/icon.svg" />
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="icons/favicon.ico" sizes="48x48" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 <div id="app">
   <div class="scroll" id="screen"></div>
-  <div class="fnav" id="fnav" style="display:none">
-    <button data-tab="today" class="on"><span class="ic">🍽️</span>Diet</button>
-    <button data-tab="train"><span class="ic">🏋️</span>Train</button>
-    <button data-tab="streak"><span class="ic">🔥</span>Streak</button>
-    <button data-tab="you"><span class="ic">👤</span>You</button>
+  <div class="navwrap" style="display:none">
+    <nav class="tabbar" id="fnav" style="display:none" aria-label="Main">
+      <span class="blob" id="navBlob" aria-hidden="true"></span>
+      <button class="tab" data-tab="today"><span data-icon="today"></span><span class="lb">Diet</span></button>
+      <button class="tab" data-tab="train"><span data-icon="train"></span><span class="lb">Train</span></button>
+      <button class="tab" data-tab="streak"><span data-icon="flame"></span><span class="lb">Streak</span></button>
+      <button class="tab" data-tab="you"><span data-icon="you"></span><span class="lb">You</span></button>
+    </nav>
+    <button class="fab" id="fab" aria-label="Add food or a workout"><span data-icon="plus"></span></button>
   </div>
-  <button class="fab" id="fab" style="display:none" aria-label="Add"><span class="plus">+</span>Add</button>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 </div>
-<div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet"></div>
 
-<div id="splash"><div class="sp-orb">🔥</div><div class="sp-name">Kalo</div><div class="sp-tag">your day, sorted</div></div>
+<div id="splash"><div class="wordmark">kalo<span class="dot" aria-hidden="true"></span></div></div>
 
 <!-- Supabase client (loaded from CDN; defines window.supabase) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -59,10 +63,12 @@
 <script src="js/calc.js"></script>
 <script src="js/cloud.js"></script>
 <script src="js/ai.js"></script>
+<script src="js/insights.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/onboarding.js"></script>
 <script src="js/screens.js"></script>
+<script src="js/trends.js"></script>
 <script src="js/sheets.js"></script>
 <script src="js/app.js"></script>
 </body>

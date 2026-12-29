@@ -1,18 +1,24 @@
 /* ============================================================
-   Daily — auth screen (Google sign-in)
+   Kalo — auth screen (Google sign-in)
    Shown only when Supabase is configured and no user is signed in.
    ============================================================ */
 function renderAuth(){
-  fnav.style.display='none';
-  screen.innerHTML=`<div class="authwrap">
-    <div class="orb">🔥</div>
-    <h1 class="h1">Kalo.</h1>
-    <p class="sub" style="margin:14px auto 0;max-width:300px">Your calories, protein and workouts — synced to your account, on every device.</p>
-    <div style="margin:34px 0 0">
-      <button class="gbtn" id="gsignin">${GOOGLE_SVG} Continue with Google</button>
+  showNav(false);
+  screen.innerHTML=`<div class="auth">
+    <div>
+      <span class="mono" style="color:var(--night-mute)">Calories · protein · meals</span>
+      <div class="wordmark">kalo<span class="dot" aria-hidden="true"></span></div>
+      <p class="lede">Know what you ate, in seconds. Type it, snap it, or tap something you've had before.</p>
+      <div class="proof">
+        <div><span class="mono">Indian + world foods</span><div class="num num-m" style="margin-top:6px">${FOODS.length}</div></div>
+        <div><span class="mono">To log a meal</span><div class="num num-m" style="margin-top:6px;color:var(--volt)">1 tap</div></div>
+      </div>
     </div>
-    <p class="sub" style="font-size:12px;margin-top:18px">By continuing you agree this is an estimate tool,<br/>not medical advice.</p>
-    <button class="ghost" id="localOnly" style="margin-top:10px">Continue without an account</button>
+    <div>
+      <button class="btn gbtn block" id="gsignin">${GOOGLE_SVG} Continue with Google</button>
+      <button class="btn btn-quiet block" id="localOnly">Continue without an account</button>
+      <p class="fine">Estimates for everyday tracking, not medical advice.</p>
+    </div>
   </div>`;
   $('gsignin').onclick=async()=>{
     $('gsignin').innerHTML=`<span class="spin"></span> Redirecting…`;$('gsignin').disabled=true;

@@ -1,4 +1,4 @@
-# Daily — AI fitness tracker (PWA + Supabase)
+# Kalo — calorie & nutrition tracker (PWA + Supabase)
 
 A single-page, installable PWA for tracking calories, macros, workouts,
 water, weight and streaks — with optional AI logging (Claude) and
@@ -19,12 +19,14 @@ js/
   state.js               # state shape, local persistence, per-day helpers
   calc.js                # BMR / calorie / macro / projection maths
   cloud.js               # Supabase: Google auth + cloud sync
-  ai.js                  # Claude calls for AI logging
-  ui.js                  # shared UI helpers (sheets, charts, day nav)
+  ai.js                  # AI calls (text + optional photo) via /api/ai
+  insights.js            # reads the log: totals, streaks, usuals, trends, observations
+  ui.js                  # shared UI: icons, toast + undo, sheets, number tweening
   auth.js                # Google sign-in screen
   onboarding.js          # multi-step setup wizard (also edits goal)
-  screens.js             # Diet / Train / Streak / You screens
-  sheets.js              # food / workout / weight bottom sheets
+  screens.js             # Today (meals, water, movement) and You screens
+  trends.js              # Trends (charts, diary, history search) and Body (weight)
+  sheets.js              # log sheet (search, AI, photo, custom, workout), item edit, weight
   app.js                 # router, session boot, install prompt
 ```
 

@@ -11,6 +11,9 @@ let state=fresh();
 function migrate(s){
   if(!s||typeof s!=='object')return null;
   s.days=s.days||{};s.weights=s.weights||[];s.tab=s.tab||'today';
+  // tabs: Diet (today) / Train / Streak / You
+  s.tab={trends:'streak',body:'streak'}[s.tab]||s.tab;
+  if(!['today','train','streak','you'].includes(s.tab))s.tab='today';
   return s;
 }
 /* cache key is per-account so two Google accounts on one device never mix */
@@ -41,9 +44,24 @@ function shiftDay(n){
   const d=new Date(viewKey());d.setDate(d.getDate()+n);
   const k=dkey(d);
   if(k>todayKey())return;            // never go past today
-  state.viewDate=k;render();
+  state.viewDate=k;render({dir:n<0?'l':'r'});
 }
-function goToday(){state.viewDate=todayKey();render();}
+function goToday(){const back=viewKey()<todayKey();state.viewDate=todayKey();render({dir:back?'r':null});}
+
+/* ---- meals ---- */
+/* the meal whose window we're in right now (used as the default when logging) */
+function mealNow(d=new Date()){const h=d.getHours();let m='breakfast';MEALS.forEach(x=>{if(h>=x.from)m=x.k;});return h<4?'snack':m;}
+const mealOf=f=>MEALS.some(m=>m.k===f.meal)?f.meal:'other';
+const mealTitle=k=>(MEALS.find(m=>m.k===k)||{t:'Unsorted'}).t;
+
+/* add one food to a day. Returns the entry so callers can undo it. */
+function logFood(f,{meal,qty=1,src='lib',key=viewKey()}={}){
+  const it=fillMacros({name:String(f.name),cal:Math.round(+f.cal),p:+f.p||0,c:f.c!=null?Math.round(+f.c):null,fat:f.fat!=null?Math.round(+f.fat):null});
+  const entry={name:it.name,cal:it.cal,p:it.p,c:it.c,fat:it.fat,diet:['veg','egg','nonveg'].includes(f.diet)?f.diet:'veg',qty:Math.round(qty*100)/100,
+    meal:meal||mealNow(),t:Date.now(),src};
+  dayRec(key).log.push(entry);return entry;
+}
+function unlog(entry,key=viewKey()){const L=dayRec(key).log;const i=L.indexOf(entry);if(i>=0)L.splice(i,1);}
 
 /* ---- diet helpers ---- */
 const canEat=foodDiet=>{const pref=state.profile.diet;if(pref==='nonveg')return true;if(pref==='egg')return foodDiet==='veg'||foodDiet==='egg';return foodDiet==='veg';};
